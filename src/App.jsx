@@ -3,22 +3,25 @@ import './App.css'
 
 
 
-function ToDo(){
-  return <ul>
-    <li>Installer un serveur nodejs</li>
-    <li>Connecter la BDD avec le serveur</li>
-    <li>Créer un affichage front end en SPA</li>
-    <li>Mettre en place une API REST</li>
-    <li>Gérer les requètes  formulaires</li>
-  </ul>
+function ToDo({Todo,date}){
+  return <li>Créé le {date} : {Todo}</li>
+
+
 }
 
 function App(){
   const DATE = new Date()
   return <article>
     <h1>{DATE.toLocaleString()}</h1>
-    < ToDo />
+    <ul>
+      < ToDo date={DATE.toLocaleString()} Todo="Installer un serveur nodejs"/>
+      < ToDo date={DATE.toLocaleString()} Todo="Connecter la BDD avec le serveur"/>
+      < ToDo date={DATE.toLocaleString()} Todo="Créer un affichage front end en SPA"/>
+    </ul>
+    
   </article>
 }
+//< ToDo date={DATE.toLocaleString()} Todo=">Mettre en place une API REST"/>
+//< ToDo date={DATE.toLocaleString()} Todo="Gérer les requètes  formulaires"/>
 
 export default App;
